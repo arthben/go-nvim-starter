@@ -161,6 +161,28 @@ require("lazy").setup({
     },
   },
 
+  -- Fuzzy finder and project search
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Telescope",
+    keys = {
+      { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+      { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live grep" },
+      { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Find buffers" },
+    },
+    opts = {
+      defaults = {
+        path_display = { "truncate" },
+        layout_config = {
+          horizontal = {
+            preview_width = 0.55,
+          },
+        },
+      },
+    },
+  },
+
   -- Git signs in gutter
   {
     "lewis6991/gitsigns.nvim",
@@ -278,6 +300,16 @@ require("lazy").setup({
       cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
     end,
   },
+})
+
+vim.api.nvim_create_user_command("Rg", function(args)
+  require("lazy").load({ plugins = { "telescope.nvim" } })
+  require("telescope.builtin").live_grep({
+    default_text = args.args,
+  })
+end, {
+  nargs = "*",
+  desc = "Search project with ripgrep through Telescope",
 })
 
 -----------------------------------------------------------

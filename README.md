@@ -8,6 +8,7 @@ This setup is designed for developers who want a VS Code-like editing experience
 
 - VS Code-inspired dark theme
 - File explorer with `nvim-tree.lua`
+- Project search with Telescope and ripgrep
 - Native Neovim LSP setup for Go via `gopls`
 - Go helper commands from `go.nvim`
 - Auto format Go files on save
@@ -103,6 +104,16 @@ So `<leader>e` means `Space` followed by `e`.
 | `<leader>e` | Toggle file explorer |
 | `<leader>o` | Focus file explorer |
 
+### Search
+
+| Key / Command | Action |
+| --- | --- |
+| `<leader>ff` | Find files with Telescope |
+| `<leader>fg` | Search project with Telescope live grep |
+| `<leader>fb` | Find open buffers with Telescope |
+| `:Rg <keyword>` | Search project for a keyword with Telescope and ripgrep |
+| `:Telescope live_grep` | Start an interactive live grep search |
+
 ### LSP
 
 These mappings are attached only when an LSP server is active for the current buffer.
@@ -177,6 +188,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 | `ray-x/guihua.lua` | UI dependency for `go.nvim` |
 | `nvim-tree/nvim-tree.lua` | File explorer |
 | `nvim-tree/nvim-web-devicons` | File icons |
+| `nvim-telescope/telescope.nvim` | Fuzzy finder and project search |
 | `lewis6991/gitsigns.nvim` | Git signs and hunk actions |
 | `NeogitOrg/neogit` | Git interface |
 | `sindrets/diffview.nvim` | Diff integration for Neogit |
